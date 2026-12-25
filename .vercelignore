@@ -1,0 +1,4 @@
+# Secrets and the backend are never uploaded with the frontend
+.env*
+backend
+tsconfig.tsbuildinfo

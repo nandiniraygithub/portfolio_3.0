@@ -1,0 +1,167 @@
+/* ---------- journey: whiteboard & sticky notes (scoped to .wb) ---------- */
+.wb {
+  --wb-bg: #faf9f5;
+  --wb-dot: #d4d0c5;
+  --wb-fg: #1f2937;
+  --wb-line: #27272a;
+  --wb-text-accent: var(--wb-accent-ink);
+  --wb-tape: rgba(255, 245, 214, .72);
+  --wb-btn-bg: rgba(255, 255, 255, .82);
+  --wb-btn-fg: #18181b;
+  --wb-tray-bg: rgba(255, 255, 255, .88);
+  --wb-tray-line: #27272a;
+  --wb-tray-shadow: #27272a;
+
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  padding: calc(var(--nav-h) + 4px) var(--pad-x) 20px;
+  overflow: hidden;
+  border-block: 3px solid var(--wb-line);
+  color: var(--wb-fg);
+  background-color: var(--wb-bg);
+  background-image: radial-gradient(var(--wb-dot) 1.25px, transparent 1.25px);
+  background-size: 24px 24px;
+  font-family: var(--font-note), "Patrick Hand", cursive;
+  line-height: 1.3;
+  transition: background-color .5s, color .5s;
+}
+.wb[data-board="dark"] {
+  --wb-bg: #171a18;
+  --wb-dot: rgba(255, 255, 255, .12);
+  --wb-fg: #f3f4f6;
+  --wb-line: rgba(255, 255, 255, .35);
+  --wb-text-accent: var(--wb-accent);
+  --wb-btn-bg: #171a18;
+  --wb-btn-fg: #f3f4f6;
+  --wb-tray-bg: rgba(28, 32, 30, .9);
+  --wb-tray-line: rgba(255, 255, 255, .35);
+  --wb-tray-shadow: rgba(255, 255, 255, .2);
+}
+.wb[data-tape="orange"] { --wb-tape: rgba(255, 138, 76, .55); }
+.wb[data-tape="green"]  { --wb-tape: rgba(74, 222, 128, .52); }
+.wb[data-tape="blue"]   { --wb-tape: rgba(56, 189, 248, .52); }
+
+.wb__sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+
+.wb__bg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; opacity: .25; pointer-events: none; stroke: currentColor; stroke-width: 2.5; }
+
+/* Scribble layer. Only catches the pointer while Doodle mode is on. */
+.wb__ink { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; touch-action: none; }
+.wb__ink.is-on { pointer-events: auto; cursor: crosshair; }
+
+/* No z-index here on purpose: it would trap the tools and tray under the ink canvas. */
+.wb__inner { position: relative; flex: 1; display: flex; flex-direction: column; width: 100%; max-width: 1152px; margin-inline: auto; min-height: 0; }
+
+/* top bar */
+.wb__top { position: relative; z-index: 4; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; padding-top: 10px; }
+.wb__hint { font-family: var(--font-hand), "Caveat", cursive; font-weight: 500; font-size: clamp(18px, 1.8vw, 22px); opacity: .85; }
+.wb__hint strong { font-family: var(--font-marker), "Permanent Marker", cursive; font-weight: 400; font-size: .85em; letter-spacing: .06em; text-transform: uppercase; }
+.wb__tools { display: flex; flex-wrap: wrap; gap: 8px; }
+.wb__btn {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 4px 12px;
+  font-family: var(--font-note), cursive; font-size: 17px; line-height: 1;
+  color: var(--wb-btn-fg); background: var(--wb-btn-bg);
+  border: 2px solid currentColor; border-radius: 12px; box-shadow: 2px 2px 0 currentColor;
+  transition: transform .12s, box-shadow .12s, background-color .2s;
+}
+.wb__btn:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 currentColor; }
+.wb__btn:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 currentColor; }
+.wb__btn[aria-pressed="true"] { background: var(--wb-accent); color: #18181b; }
+.wb__btn--warn { background: #ffe4e6; color: #881337; }
+
+/* stage */
+.wb__stage { position: relative; z-index: 2; flex: 1; display: flex; align-items: center; min-height: 0; padding-block: 16px; }
+.wb__content { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(20px, 4vw, 48px); align-items: center; }
+@media (min-width: 900px) {
+  .wb__content { grid-template-columns: minmax(0, 46fr) minmax(0, 54fr); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .js .wb[data-intro="pending"] .wb__content { opacity: 0; }
+}
+
+.wb__story { display: grid; justify-items: start; gap: 14px; }
+.wb__meta {
+  position: relative; display: inline-block; padding: 2px 10px;
+  font-family: var(--font-hand), "Caveat", cursive; font-weight: 700; font-size: clamp(20px, 2vw, 26px); line-height: 1.2;
+  color: var(--wb-text-accent);
+}
+.wb__meta svg { position: absolute; left: -8px; top: -6px; width: calc(100% + 16px); height: calc(100% + 12px); overflow: visible; pointer-events: none; }
+.wb__titlewrap { display: grid; gap: 4px; }
+.wb__title { font-family: var(--font-marker), "Permanent Marker", cursive; font-weight: 400; letter-spacing: 0; text-transform: uppercase; font-size: clamp(34px, 5vw, 64px); line-height: 1.05; }
+.wb__titlewrap svg { width: 100%; height: 14px; overflow: visible; pointer-events: none; }
+.wb__meta path, .wb__titlewrap path, .wb__arrow path { fill: none; stroke: var(--wb-accent); stroke-linecap: round; stroke-linejoin: round; }
+.wb__meta path { stroke-width: 3; }
+.wb__titlewrap path { stroke-width: 4; }
+.wb__arrow path { stroke-width: 3; }
+
+/* draggable paper */
+.wb__drag { cursor: grab; user-select: none; -webkit-user-select: none; transition: box-shadow .2s; }
+.wb__drag.is-dragging { cursor: grabbing; box-shadow: 0 24px 40px -8px rgba(0, 0, 0, .34), 0 6px 14px rgba(0, 0, 0, .14); }
+.wb__drag img { -webkit-user-drag: none; }
+
+.wb__tape {
+  position: absolute; top: -12px; left: 50%; width: 72px; height: 22px; pointer-events: none;
+  transform: translateX(-50%) rotate(-3deg);
+  background: var(--wb-tape);
+  border-inline: 1px dashed rgba(0, 0, 0, .08); box-shadow: 0 1px 3px rgba(0, 0, 0, .08);
+}
+
+.wb__sticky {
+  position: relative; width: 100%; max-width: 440px; padding: 24px 24px 22px; border-radius: 2px;
+  color: #18181b; background: var(--wb-paper);
+  transform: rotate(var(--rot, 0deg));
+  box-shadow: 0 10px 22px -6px rgba(0, 0, 0, .18), 0 2px 6px rgba(0, 0, 0, .08);
+  touch-action: pan-y; /* keeps page scroll working when a finger starts on the big note */
+}
+.wb__body { font-size: clamp(18px, 1.6vw, 22px); line-height: 1.35; margin-bottom: 14px; }
+.wb__tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.wb__tags li {
+  padding: 1px 10px; border: 2px solid rgba(24, 24, 27, .7); border-radius: 8px; background: rgba(255, 255, 255, .7);
+  font-family: var(--font-hand), "Caveat", cursive; font-weight: 700; font-size: clamp(17px, 1.5vw, 20px); line-height: 1.3;
+}
+.wb__arrow { display: none; position: absolute; right: -78px; top: 50%; width: 78px; height: 54px; margin-top: -27px; overflow: visible; pointer-events: none; }
+@media (min-width: 900px) { .wb__arrow { display: block; } }
+
+/* collage */
+.wb__collage { position: relative; height: clamp(360px, 52vh, 480px); }
+.wb__polaroid {
+  position: absolute; width: clamp(150px, 19vw, 250px); margin: 0; padding: 10px 10px 12px; background: #fff;
+  transform: rotate(var(--rot, 0deg)); touch-action: none;
+  box-shadow: 0 12px 26px -6px rgba(0, 0, 0, .22), 0 2px 6px rgba(0, 0, 0, .08);
+}
+.wb__photo { position: relative; overflow: hidden; background: #e5e5e5; border: 1px solid #e4e4e7; }
+.wb__photo img { position: absolute; max-width: none; filter: contrast(1.04) saturate(1.06); }
+.wb__polaroid figcaption {
+  margin-top: 8px; text-align: center; color: #27272a;
+  font-family: var(--font-hand), "Caveat", cursive; font-weight: 700; font-size: clamp(18px, 1.5vw, 22px); line-height: 1.1;
+}
+.wb__mini {
+  position: absolute; width: clamp(140px, 15vw, 190px); padding: 16px 14px 14px; border-radius: 2px; color: #18181b;
+  transform: rotate(var(--rot, 0deg)); touch-action: none;
+  box-shadow: 0 10px 22px -6px rgba(0, 0, 0, .18), 0 2px 6px rgba(0, 0, 0, .08);
+}
+.wb__mini .wb__tape { width: 48px; height: 16px; top: -9px; }
+.wb__mini p { font-family: var(--font-hand), "Caveat", cursive; font-weight: 700; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.15; }
+
+/* marker tray */
+.wb__tray {
+  position: relative; z-index: 4; align-self: center; display: flex; align-items: center; gap: 6px; padding: 8px 10px;
+  background: var(--wb-tray-bg); backdrop-filter: blur(10px);
+  border: 2px solid var(--wb-tray-line); border-radius: 18px; box-shadow: 4px 4px 0 var(--wb-tray-shadow);
+}
+.wb__arrowbtn, .wb__tab {
+  min-width: 40px; min-height: 40px; border: 0; border-radius: 12px; background: transparent; color: inherit;
+  transition: background-color .2s, transform .2s;
+}
+.wb__arrowbtn { font-family: var(--font-marker), cursive; font-size: 20px; line-height: 1; }
+.wb__arrowbtn:hover, .wb__tab:hover { background: rgba(127, 127, 127, .16); }
+.wb__tab { padding: 4px 14px; font-family: var(--font-hand), "Caveat", cursive; font-weight: 700; font-size: clamp(19px, 2vw, 22px); line-height: 1; }
+.wb__tab[aria-current="step"] { background: var(--wb-accent); color: #18181b; transform: rotate(-1.5deg) scale(1.04); }
+@media (max-width: 559px) { .wb__tablabel { display: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .wb, .wb__btn, .wb__tab, .wb__drag { transition: none; }
+}

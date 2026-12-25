@@ -1,0 +1,75 @@
+/* ---------- tech stack: retro computer + platform game ---------- */
+.tech { padding-bottom: clamp(56px, 7vw, 96px); background: var(--bg-light); }
+.tech__card { background: var(--bg-dark); color: #fff; border-radius: 28px; padding: clamp(18px, 3vw, 40px); }
+.tech__head { display: grid; gap: 12px; justify-items: start; }
+
+/* extruded title: stacked shadows make the sides, perspective turns it */
+.title3d { margin: 0; font-size: clamp(2.8rem, 5.6vw, 5.2rem); line-height: .95; text-transform: uppercase; perspective: 700px; }
+.title3d__turn {
+  display: flex; flex-wrap: wrap; column-gap: .28em; padding: 0 .12em .2em 0; transform-style: preserve-3d;
+  transform: rotateX(var(--rx, 10deg)) rotateY(var(--ry, -16deg)); transition: transform .25s ease-out;
+}
+.title3d__word { display: inline-flex; white-space: nowrap; }
+.title3d__letter {
+  display: inline-block; color: #fff;
+  text-shadow: 1px 1px 0 #ffb07a, 2px 2px 0 #ff8a3d, 3px 3px 0 #ff7316, 4px 4px 0 #ff5c00, 5px 5px 0 #e65200,
+    6px 6px 0 #cc4900, 7px 7px 0 #b34000, 8px 8px 0 #993700, 9px 9px 0 #802e00, 14px 16px 18px rgba(0,0,0,.6);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .title3d__letter { animation: title3d-in .7s cubic-bezier(.2,.8,.2,1) both, title3d-float 3.6s ease-in-out infinite; animation-delay: calc(var(--i) * 60ms), calc(.9s + var(--i) * 140ms); }
+}
+@keyframes title3d-in { from { opacity: 0; transform: translateY(.5em) rotateX(-90deg); } to { opacity: 1; transform: none; } }
+@keyframes title3d-float { 50% { translate: 0 -.07em; } }
+.tech__lead { color: #bdbdbd; max-width: 52ch; font-size: 15px; line-height: 1.55; }
+
+/* one column on small screens; heading and list beside the computer on wide ones */
+.mac { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); }
+.mac__console { display: grid; gap: 10px; align-content: center; min-width: 0; }
+@media (min-width: 900px) {
+  .mac { grid-template-columns: minmax(0, 1fr) minmax(0, 44%); grid-template-rows: auto 1fr; column-gap: clamp(24px, 3vw, 48px); }
+  .mac__console { grid-column: 2; grid-row: 1 / span 2; }
+}
+
+.mac__stage {
+  /* fit computer and controls in one screenful (0.89 = width / height) */
+  position: relative; width: 100%; max-width: clamp(300px, calc((100svh - 210px) * .89), 500px); margin-inline: auto;
+  background: radial-gradient(60% 50% at 50% 56%, rgba(255,190,120,.24), transparent 100%);
+  border-radius: 24px;
+}
+.mac__stage > div:not(.mac__screen) canvas { display: block; }
+.mac__status { position: absolute; inset: auto 0 4%; text-align: center; color: #bdbdbd; font-size: var(--fs-sm); }
+
+/* the game sits exactly over the screen opening, behind a light glass effect */
+.mac__screen {
+  position: absolute; border-radius: 5.3% / 7.7%; overflow: hidden; background: #9bdcff; cursor: pointer;
+  touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+}
+.mac__screen canvas { display: block; width: 100%; height: 100%; }
+.mac__screen::after { /* reflection and faint scanlines */
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(128deg, rgba(255,255,255,.2) 0%, rgba(255,255,255,.05) 26%, transparent 26.5%),
+    repeating-linear-gradient(to bottom, rgba(20,40,80,.06) 0 1px, transparent 1px 3px);
+  box-shadow: inset 0 0 18px rgba(20,40,80,.35);
+  border-radius: inherit;
+}
+
+.mac__controls { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; }
+.mac__pad {
+  min-width: 50px; height: 46px; padding: 0 14px; border: 2px solid #d8d0bb; border-radius: 14px; background: transparent; color: #fff;
+  font: 700 16px/1 var(--font-b); cursor: pointer; box-shadow: 0 4px 0 #6f6a5c;
+  touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+}
+.mac__pad:active { transform: translateY(3px); box-shadow: 0 1px 0 #6f6a5c; }
+.mac__pad--jump { min-width: 160px; }
+.mac__controls .btn { padding: 13px 18px 11px; }
+.mac__now { margin: 0; text-align: center; color: #d8d0bb; font-weight: 600; font-size: 14px; }
+
+.mac__list { display: grid; gap: 12px 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); align-content: start; }
+.mac__list > .mac__track:first-child { grid-column: 1 / -1; }
+.mac__track { display: grid; gap: 8px; align-content: start; border-top: 1px solid rgba(216,208,187,.3); padding-top: 10px; }
+.mac__track h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .09em; color: #d8d0bb; }
+.mac__track ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.mac__track li { display: inline-flex; align-items: center; gap: 6px; border: 1px solid rgba(255,255,255,.18); border-radius: 99px; padding: 3px 10px 3px 3px; font-size: 13px; transition: background .3s, color .3s, border-color .3s, transform .3s; }
+.mac__track li.is-got { background: #b5ff6b; border-color: #b5ff6b; color: #16260a; font-weight: 600; }
+.mac__logo { display: grid; place-items: center; width: 21px; height: 21px; border-radius: 50%; background: #fff; }
+@media (prefers-reduced-motion: reduce) { .mac__track li { transition: none; } }

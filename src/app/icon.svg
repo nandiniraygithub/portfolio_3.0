@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- the NR badge from the site header, drawn as shapes so it needs no font -->
+  <circle cx="32" cy="32" r="32" fill="#ff5c00"/>
+  <path fill="#fff" fill-rule="evenodd" transform="" d="M11.5 44V20h5.6l7 13.2V20h5.4v24h-5.6l-7-13.2V44zM33.5 44V20h10.2c5.6 0 9 3 9 7.9 0 3.4-1.7 5.900-4.600 7.100L53.500 44h-6.300l-4.500-8H39v8zM39 24.800v6.4h4.300c2.3 0 3.6-1.2 3.6-3.2s-1.300-3.200-3.600-3.200z"/>
+</svg>

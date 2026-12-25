@@ -1,0 +1,156 @@
+.page-hero { position: relative; background: var(--bg-dark); color: #fff; padding-block: calc(var(--nav-h) + clamp(50px, 8vw, 110px)) clamp(50px, 7vw, 100px); overflow: hidden; }
+.page-hero > .wrap { position: relative; z-index: 2; display: grid; gap: 22px; justify-items: start; }
+.page-hero__h { font-size: clamp(3rem, 11vw, 10rem); }
+.back { color: #bbb; text-decoration: none; font-size: var(--fs-sm); letter-spacing: .08em; text-transform: uppercase; }
+.back:hover { color: var(--accent); }
+
+.chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.chip { text-decoration: none; border: 2px solid rgba(255,255,255,.5); border-radius: 99px; padding: 10px 20px 8px; font-weight: 600; font-size: 15px; transition: background .2s, color .2s, border-color .2s; }
+.chip:hover { background: var(--accent); border-color: var(--accent); }
+
+.cat-h { font-size: clamp(30px, 4vw, 60px); text-transform: uppercase; }
+.empty { border: 2px dashed #c7c7bd; border-radius: 22px; padding: clamp(28px, 5vw, 56px); display: grid; gap: 18px; justify-items: start; color: var(--text-body); background: repeating-linear-gradient(135deg, rgba(0,0,0,.025) 0 12px, transparent 12px 24px); }
+.empty p { font-family: var(--font-d); font-weight: 800; font-size: clamp(20px, 2.4vw, 30px); color: #3b3b38; text-transform: uppercase; line-height: 1.1; max-width: 28ch; }
+
+/* case study */
+.cs { background: var(--bg-light); padding-block: clamp(40px, 6vw, 80px) clamp(70px, 10vw, 140px); }
+.cs__wrap { display: grid; gap: clamp(36px, 5vw, 70px); }
+.notice { background: #fff3cc; border: 2px solid #1a1a1a; border-radius: 16px; padding: 16px 22px; color: #5a4400; font-weight: 500; }
+.cs__cols { display: grid; gap: clamp(36px, 5vw, 64px); max-width: 880px; }
+.cs-block { display: grid; gap: 12px; }
+.cs-block .mini-h { color: var(--c, var(--accent)); margin: 0; }
+.cs-block__body { display: grid; gap: 14px; color: var(--text-body); }
+.cs-dl { display: grid; gap: 22px; }
+.cs-sub { font-size: 19px; text-transform: uppercase; color: var(--text-strong); margin-top: 10px; }
+.cs-dl dt { font-weight: 700; color: var(--text-strong); margin-bottom: 4px; }
+.cs-dl dd { margin: 0; }
+.cs__links { display: flex; flex-wrap: wrap; gap: 16px; }
+.next-proj { display: grid; gap: 4px; text-decoration: none; border-top: 2px solid #1a1a1a; padding-top: 28px; }
+.next-proj span { color: var(--text-muted); font-size: var(--fs-sm); letter-spacing: .1em; text-transform: uppercase; }
+.next-proj strong { font-family: var(--font-d); font-weight: 800; font-size: clamp(28px, 5vw, 64px); text-transform: uppercase; transition: color .2s, transform .3s; }
+.next-proj:hover strong { color: var(--accent); transform: translateX(10px); }
+
+/* ---------- kiosk networking explainer (single-page summary) ---------- */
+.kx { display: grid; gap: 18px; background: #fff; border: 2px solid #1a1a1a; border-radius: 28px; padding: clamp(24px, 4vw, 52px); }
+.kx__title { font-family: var(--font-d); font-weight: 800; font-size: clamp(26px, 3.4vw, 46px); line-height: 1; text-transform: uppercase; text-wrap: balance; max-width: 22ch; }
+.kx__lead { color: var(--text-body); max-width: 62ch; }
+.kx__fig { margin: 8px 0 0; display: grid; gap: 10px; }
+.kx__fig svg { width: 100%; height: auto; display: block; background: var(--bg-light); border-radius: 20px; }
+.kx__fig figcaption { font-size: var(--fs-sm); color: var(--text-muted); }
+
+.kx svg text { font-family: var(--font-d); font-weight: 700; font-size: 17px; fill: #212121; }
+.kx__dev rect:first-child, .kx__dev > rect { fill: #fff; stroke: #1a1a1a; stroke-width: 3; }
+.kx__dev .kx__screen { fill: #212121; stroke: none; }
+.kx__dev--tv > rect:nth-child(3) { fill: #1a1a1a; stroke: none; }
+.kx__tap { fill: var(--lime); }
+.kx__mirror { fill: var(--lime); opacity: 0; }
+.kx__lan { stroke: #1a1a1a; stroke-width: 4; stroke-linecap: round; }
+.kx__lanlabel { font-size: 14px !important; font-weight: 600 !important; fill: #5f5f5f !important; }
+.kx__pkt { fill: var(--accent); opacity: 0; }
+.kx__cloud path { fill: #fff; stroke: #1a1a1a; stroke-width: 3; }
+.kx__cloudlinks path { stroke: #1a1a1a; stroke-dasharray: 2 10; }
+.kx__offline { opacity: 0; }
+.kx__offline rect { fill: var(--accent); }
+.kx svg .kx__offline text { fill: #fff; font-size: 13px; }
+
+.kx__facts { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+.kx__facts li { display: grid; gap: 6px; align-content: start; border-top: 2px solid #1a1a1a; padding-top: 14px; }
+.kx__n { font-family: var(--font-d); font-weight: 800; color: var(--accent); font-size: var(--fs-sm); letter-spacing: .12em; }
+.kx__facts h3 { font-size: 19px; line-height: 1.1; text-transform: uppercase; }
+.kx__facts p { color: var(--text-body); font-size: 15px; line-height: 1.55; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .kx__cloudlinks path { animation: kx-flow 1.2s linear infinite, kx-link 8s ease-in-out infinite; }
+  .kx__offline { animation: kx-off 8s ease-in-out infinite; }
+  .kx__pkt--a { animation: kx-send 2.4s ease-in-out infinite; }
+  .kx__pkt--b { animation: kx-send 2.4s ease-in-out 1.2s infinite reverse; }
+  .kx__tap { animation: kx-tap 2.4s ease-out infinite; }
+  .kx__mirror { animation: kx-mirror 2.4s ease-out infinite; }
+  .kx__dev--tablet, .kx__dev--tv { animation: kx-bob 5s ease-in-out infinite; }
+  .kx__dev--tv { animation-delay: -2.5s; }
+}
+@keyframes kx-flow { to { stroke-dashoffset: -12; } }
+@keyframes kx-link { 0%, 40% { opacity: 1; } 50%, 85% { opacity: .08; } 95%, 100% { opacity: 1; } }
+@keyframes kx-off { 0%, 42% { opacity: 0; transform: translateY(6px); } 52%, 83% { opacity: 1; transform: none; } 93%, 100% { opacity: 0; transform: translateY(6px); } }
+@keyframes kx-send { 0% { opacity: 0; transform: translateX(0); } 10% { opacity: 1; } 55% { opacity: 1; transform: translateX(296px); } 65%, 100% { opacity: 0; transform: translateX(296px); } }
+@keyframes kx-tap { 0%, 5% { transform: scale(.4); opacity: 0; } 12% { transform: scale(1.6); opacity: 1; } 40%, 100% { transform: scale(1); opacity: .5; } }
+@keyframes kx-mirror { 0%, 50% { transform: scale(.4); opacity: 0; } 58% { transform: scale(1.6); opacity: 1; } 90%, 100% { transform: scale(1); opacity: .5; } }
+@keyframes kx-bob { 50% { transform: translateY(-4px); } }
+.kx svg g, .kx svg circle { transform-box: fill-box; transform-origin: center; }
+
+/* ---------- asset-monitoring explainer ---------- */
+.am__dev rect:first-child, .am__server > rect, .am__dash > rect { fill: #fff; stroke: #1a1a1a; stroke-width: 3; }
+.am__server line, .am__dash line { stroke: #1a1a1a; stroke-width: 2.5; stroke-linecap: round; }
+.am__links path { stroke: #1a1a1a; stroke-dasharray: 2 10; }
+.am__dashtitle { font-size: 15px !important; }
+.am__row { font-size: 15px !important; }
+.am__state { font-size: 14px !important; fill: #2f8f3a !important; }
+.am__dot { fill: #3bbf4b; }
+.am__pkt { fill: var(--accent); opacity: 0; }
+.am__req { fill: #1a1a1a; opacity: 0; }
+.am__dot--tablet-off, .am__state--tablet-off { opacity: 0; }
+.am__dot--tablet-off { fill: #c4c4bb; }
+.am__state--tablet-off { fill: #8a8a82 !important; }
+.am__cap { font-size: 13px !important; }
+@media (prefers-reduced-motion: no-preference) {
+  .am__links path { animation: kx-flow 1.4s linear infinite; }
+  .am__pkt--laptop { animation: am-laptop 3s ease-in-out infinite; }
+  .am__pkt--tablet { animation: am-tablet 3s ease-in-out 1.5s infinite; }
+  .am__req { animation: am-req 3s ease-in-out 0.9s infinite; }
+  .am__pkt--dash { animation: am-dash 3s ease-in-out .6s infinite; }
+  .am__dev--tablet { animation: am-tabletdim 9s ease-in-out infinite; }
+  .am__link--tablet { animation: kx-flow 1.4s linear infinite, am-linkoff 9s ease-in-out infinite; }
+  .am__pkt--tablet { animation: am-tablet 3s ease-in-out 1.5s infinite, am-pktoff 9s linear infinite; }
+  .am__dot--tablet-on, .am__state--tablet-on { animation: am-on 9s ease-in-out infinite; }
+  .am__dot--tablet-off, .am__state--tablet-off { animation: am-offshow 9s ease-in-out infinite; }
+}
+@keyframes am-laptop { 0% { opacity: 0; transform: translate(0,0); } 10% { opacity: 1; } 55% { opacity: 1; transform: translate(100px, 56px); } 65%, 100% { opacity: 0; transform: translate(100px, 56px); } }
+@keyframes am-tablet { 0% { opacity: 0; transform: translate(0,0); } 10% { opacity: 1; } 55% { opacity: 1; transform: translate(100px, -76px); } 65%, 100% { opacity: 0; transform: translate(100px, -76px); } }
+@keyframes am-req { 0% { opacity: 0; transform: translate(0,0); } 10% { opacity: 1; } 60% { opacity: 1; transform: translate(-100px, -56px); } 70%, 100% { opacity: 0; transform: translate(-100px, -56px); } }
+@keyframes am-dash { 0% { opacity: 0; transform: translateX(0); } 10% { opacity: 1; } 60% { opacity: 1; transform: translateX(96px); } 70%, 100% { opacity: 0; transform: translateX(96px); } }
+@keyframes am-tabletdim { 0%, 40% { opacity: 1; } 48%, 80% { opacity: .35; } 88%, 100% { opacity: 1; } }
+@keyframes am-linkoff { 0%, 40% { opacity: 1; } 48%, 80% { opacity: .08; } 88%, 100% { opacity: 1; } }
+@keyframes am-pktoff { 0%, 44% { visibility: visible; } 46%, 84% { visibility: hidden; } 86%, 100% { visibility: visible; } }
+@keyframes am-on { 0%, 52% { opacity: 1; } 56%, 84% { opacity: 0; } 90%, 100% { opacity: 1; } }
+@keyframes am-offshow { 0%, 52% { opacity: 0; } 56%, 84% { opacity: 1; } 90%, 100% { opacity: 0; } }
+
+/* ---------- AI Driver explainer ---------- */
+.ad__links path { stroke: #1a1a1a; stroke-dasharray: 2 10; }
+.ad__say rect, .ad__store rect, .ad__tablet > rect, .ad__tv > rect { fill: #fff; stroke: #1a1a1a; stroke-width: 3; }
+.ad__tablet .kx__screen, .ad__tv .kx__screen { fill: #212121; stroke: none; }
+.ad__tv > rect:nth-child(n + 3) { fill: var(--lime); stroke: none; }
+.ad__listen rect { fill: var(--lime); }
+.ad__card rect { fill: #fff; stroke: var(--accent); stroke-width: 4; }
+.kx svg .ad__cardtitle { font-size: 12px; fill: #CA5310; letter-spacing: .1em; }
+.kx svg .ad__cardbody { font-size: 14px; }
+.kx svg .ad__quiet text { fill: #fff; }
+.kx svg .ad__label { font-size: 14px; font-weight: 600; fill: #5f5f5f; }
+.ad__pkt { fill: var(--accent); opacity: 0; }
+/* the still picture (motion off) shows the first beat: question asked, card on screen */
+.ad__say--unknown, .ad__quiet { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .ad__links path { animation: kx-flow 1.4s linear infinite; }
+  .ad__say--ask { animation: ad-ask 10s ease-in-out infinite; }
+  .ad__say--unknown { animation: ad-unknown 10s ease-in-out infinite; }
+  .ad__pkt--speech { animation: ad-speech 10s ease-in-out infinite; }
+  .ad__pkt--lookup { animation: ad-lookup 10s ease-in-out infinite; }
+  .ad__card { animation: ad-card 10s cubic-bezier(.2, .8, .2, 1) infinite; }
+  .ad__quiet { animation: ad-quiet 10s ease-in-out infinite; }
+  .ad__listen rect { transform-box: fill-box; transform-origin: center; animation: ad-listen .8s ease-in-out infinite alternate; }
+  .ad__listen rect:nth-child(2) { animation-delay: -.5s; }
+  .ad__listen rect:nth-child(3) { animation-delay: -.25s; }
+}
+@keyframes ad-ask { 0% { opacity: 0; } 4%, 48% { opacity: 1; } 52%, 100% { opacity: 0; } }
+@keyframes ad-unknown { 0%, 52% { opacity: 0; } 56%, 96% { opacity: 1; } 100% { opacity: 0; } }
+/* one dot, two trips: once per question */
+@keyframes ad-speech {
+  0%, 6% { opacity: 0; transform: translate(0, 0); } 8%, 15% { opacity: 1; } 17% { opacity: 0; transform: translate(60px, 36px); }
+  18%, 56% { opacity: 0; transform: translate(0, 0); } 58%, 65% { opacity: 1; } 67%, 100% { opacity: 0; transform: translate(60px, 36px); }
+}
+@keyframes ad-lookup {
+  0%, 17% { opacity: 0; transform: translateY(0); } 19% { opacity: 1; } 24% { opacity: 1; transform: translateY(32px); } 29% { opacity: 1; transform: translateY(0); } 31%, 67% { opacity: 0; transform: translateY(0); }
+  69% { opacity: 1; } 74% { opacity: 1; transform: translateY(32px); } 79% { opacity: 1; transform: translateY(0); } 81%, 100% { opacity: 0; transform: translateY(0); }
+}
+@keyframes ad-card { 0%, 30% { opacity: 0; transform: translateX(40px); } 36%, 48% { opacity: 1; transform: none; } 52%, 100% { opacity: 0; transform: translateX(40px); } }
+@keyframes ad-quiet { 0%, 80% { opacity: 0; } 84%, 96% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ad-listen { from { transform: scaleY(.4); } to { transform: scaleY(1); } }
